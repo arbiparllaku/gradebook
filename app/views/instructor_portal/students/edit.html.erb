@@ -1,0 +1,2 @@
+<%= render "shared/page_title", title: "Edit student", crumbs: [["Dashboard", instructor_root_path], ["Students", instructor_students_path], [@student.full_name, instructor_student_path(@student)]] %>
+<%= render "form", student: @student %>

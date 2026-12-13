@@ -1,0 +1,24 @@
+<header>
+  <nav>
+    <%= link_to "Gradebook", welcome_path, class: "brand" %>
+    <%= link_to "Welcome", welcome_path %>
+    <% if current_user&.instructor? %>
+      <%= link_to "Dashboard", instructor_root_path %>
+      <%= link_to "Courses", instructor_courses_path %>
+      <%= link_to "Students", instructor_students_path %>
+      <%= link_to "My info", instructor_profile_path %>
+    <% elsif current_user&.student? %>
+      <%= link_to "My courses", student_root_path %>
+    <% end %>
+  </nav>
+  <div class="login-status">
+    <% if logged_in? %>
+      <%= form_with url: logout_path, method: :delete, class: "inline" do %>
+        Logged as <%= current_user.role %>: <strong><%= current_user.full_name %></strong>,
+        <button type="submit">click here to logout</button>
+      <% end %>
+    <% else %>
+      Not logged in. <%= link_to "Log in", login_path %>
+    <% end %>
+  </div>
+</header>

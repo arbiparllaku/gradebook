@@ -1,0 +1,2 @@
+<%= render "shared/page_title", title: "Edit grade", crumbs: [[@course.code, instructor_course_path(@course)], ["Grades of #{@student.full_name}", instructor_course_enrollment_grades_path(@course, @enrollment)]] %>
+<%= render "form", grade: @grade %>

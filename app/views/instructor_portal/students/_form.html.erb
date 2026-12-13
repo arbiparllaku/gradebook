@@ -1,0 +1,8 @@
+<%= render "shared/errors", record: student %>
+<%= form_with model: student, scope: :student, url: (student.persisted? ? instructor_student_path(student) : instructor_students_path) do |f| %>
+  <%= render "shared/person_fields", f: f, password_hint: (student.persisted? ? "Leave blank to keep the current password." : nil) %>
+  <div class="form-actions">
+    <%= f.submit (student.persisted? ? "Save changes" : "Create student") %>
+    <%= link_to "Cancel", (student.persisted? ? instructor_student_path(student) : instructor_students_path) %>
+  </div>
+<% end %>

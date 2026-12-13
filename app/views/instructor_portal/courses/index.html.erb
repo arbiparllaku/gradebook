@@ -1,0 +1,23 @@
+<%= render "shared/page_title", title: "Courses", crumbs: [["Dashboard", instructor_root_path]],
+      actions: link_to("New course", new_instructor_course_path) %>
+
+<table>
+  <thead><tr><th>Code</th><th>Name</th><th>Semester</th><th class="num">Students</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% @courses.each do |course| %>
+      <tr>
+        <td><%= course.code %></td>
+        <td><%= course.name %></td>
+        <td><%= course.semester %></td>
+        <td class="num"><%= course.enrolled_count %></td>
+        <td>
+          <%= link_to "View", instructor_course_path(course) %> |
+          <%= link_to "Edit", edit_instructor_course_path(course) %>
+          <%= delete_button "Delete", instructor_course_path(course),
+                confirm: "Delete #{course.code} (#{course.semester})? All its assessment items, registrations and grades will be deleted." %>
+        </td>
+      </tr>
+    <% end %>
+    <% if @courses.empty? %><tr><td colspan="5" class="muted">No courses yet. Create your first one.</td></tr><% end %>
+  </tbody>
+</table>

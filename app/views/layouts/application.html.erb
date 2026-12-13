@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title).presence ? "#{content_for(:title)} - Gradebook" : "Gradebook" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <%= stylesheet_link_tag "application" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <%= render "shared/header" %>
+
+    <main>
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+
+    <footer>Gradebook - CS403 coursework</footer>
+  </body>
+</html>

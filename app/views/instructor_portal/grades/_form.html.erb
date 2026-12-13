@@ -1,0 +1,23 @@
+<%= render "shared/errors", record: grade %>
+<%= form_with model: grade, scope: :grade,
+      url: (grade.persisted? ? instructor_course_enrollment_grade_path(@course, @enrollment, grade) : instructor_course_enrollment_grades_path(@course, @enrollment)) do |f| %>
+  <p>
+    <strong><%= @student.full_name %></strong> scored ... in
+    <% if grade.persisted? %><strong><%= grade.assessment_item.title %></strong><% else %>the chosen assessment<% end %>
+    of course <strong><%= @course.code %>, <%= @course.semester %></strong>
+  </p>
+  <% unless grade.persisted? %>
+    <%= f.label :assessment_item_id, "Assessment" %>
+    <%= f.collection_select :assessment_item_id, @item_choices, :id, ->(i) { "#{i.title} (#{weight_percent(i.weight)})" },
+          { include_blank: "Choose..." }, required: true %>
+  <% end %>
+
+  <%= f.label :score, "Grade" %>
+  <%= f.number_field :score, min: 0, max: 120, step: 1, required: true %>
+  <div class="small muted">Whole number from 0 to 120.</div>
+
+  <div class="form-actions">
+    <%= f.submit "Save grade" %>
+    <%= link_to "Cancel", instructor_course_enrollment_grades_path(@course, @enrollment) %>
+  </div>
+<% end %>

@@ -1,0 +1,11 @@
+en:
+  activerecord:
+    attributes:
+      grade:
+        score: "Grade"
+        assessment_item: "Assessment"
+      enrollment:
+        student_id: "Student"
+      assessment_item:
+        title: "Title"
+        weight: "Weight"

@@ -1,0 +1,16 @@
+<%= render "shared/page_title", title: "Instructor dashboard", subtitle: "Welcome, #{current_user.full_name}" %>
+
+<ul>
+  <li><%= link_to "My info", instructor_profile_path %> - change your name, email or password</li>
+  <li><%= link_to "Courses", instructor_courses_path %> - <%= pluralize(@course_count, "course") %></li>
+  <li><%= link_to "Students", instructor_students_path %> - <%= pluralize(@student_count, "student") %></li>
+  <li><%= link_to "Welcome page", welcome_path %> - the public course list</li>
+</ul>
+
+<h2>Most recent courses</h2>
+<ul>
+  <% @recent_courses.each do |course| %>
+    <li><%= link_to "#{course.code} #{course.name}", instructor_course_path(course) %> (<%= course.semester %>)</li>
+  <% end %>
+  <% if @recent_courses.empty? %><li class="muted">No courses yet.</li><% end %>
+</ul>

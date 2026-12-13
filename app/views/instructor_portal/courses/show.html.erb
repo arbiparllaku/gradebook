@@ -1,0 +1,40 @@
+<%= render "shared/page_title", title: "#{@course.code} - #{@course.name}", subtitle: @course.semester,
+      crumbs: [["Dashboard", instructor_root_path], ["Courses", instructor_courses_path]],
+      actions: link_to("Registered students", instructor_course_enrollments_path(@course)) + " | " +
+               link_to("Edit", edit_instructor_course_path(@course)) + " " +
+               delete_button("Delete", instructor_course_path(@course),
+                 confirm: "Delete #{@course.code} (#{@course.semester})? All its assessment items, registrations and grades will be deleted.") %>
+
+<h2>Catalog data</h2>
+<% if @course.catalog_data.present? %>
+  <p><%= @course.catalog_data %></p>
+<% else %>
+  <p class="muted">No catalog description.</p>
+<% end %>
+
+<h2>Assessment items</h2>
+<p><%= link_to "Add item", new_instructor_course_assessment_item_path(@course) %></p>
+<table>
+  <thead><tr><th>Title</th><th class="num">Weight</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% @assessment_items.each do |item| %>
+      <tr>
+        <td><%= item.title %></td>
+        <td class="num"><%= weight_percent(item.weight) %></td>
+        <td>
+          <%= link_to "Edit", edit_instructor_course_assessment_item_path(@course, item) %>
+          <%= delete_button "Delete", instructor_course_assessment_item_path(@course, item),
+                confirm: "Delete \"#{item.title}\"? All grades entered for it will also be deleted." %>
+        </td>
+      </tr>
+    <% end %>
+    <% if @assessment_items.empty? %><tr><td colspan="3" class="muted">No assessment items yet.</td></tr><% end %>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th class="num"><%= weight_percent(@course.total_weight) %></th>
+      <th><%= @course.weights_complete? ? "Complete" : "Should add up to 100%" %></th>
+    </tr>
+  </tfoot>
+</table>

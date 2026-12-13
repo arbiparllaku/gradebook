@@ -1,0 +1,13 @@
+<%= f.label :name %>
+<%= f.text_field :name, maxlength: 30, required: true %>
+
+<%= f.label :surname %>
+<%= f.text_field :surname, maxlength: 30, required: true %>
+
+<%= f.label :email %>
+<%= f.email_field :email, required: true %>
+
+<%= f.label :password %>
+<%= f.password_field :password, autocomplete: "new-password" %>
+<div class="small muted">At least 8 characters with an uppercase letter, a lowercase letter and a number.
+  <%= local_assigns[:password_hint] %></div>

@@ -1,0 +1,17 @@
+<%= render "shared/errors", record: item %>
+<%= form_with model: item, scope: :assessment_item,
+      url: (item.persisted? ? instructor_course_assessment_item_path(@course, item) : instructor_course_assessment_items_path(@course)) do |f| %>
+  <%= f.label :title %>
+  <%= f.text_field :title, maxlength: 30, required: true, placeholder: "Midterm Exam" %>
+
+  <%= f.label :weight_percent, "Weight (%)" %>
+  <%= f.number_field :weight_percent, value: (item.weight && (item.weight.to_d * 100).to_s("F").sub(/\.0\z/, "")),
+        min: 0.01, max: 100, step: 0.01, required: true %>
+  <% remaining = (1 - @course.assessment_items.where.not(id: item.id).sum(:weight).to_d) %>
+  <div class="small muted"><%= weight_percent(remaining) %> of the course is still unassigned.</div>
+
+  <div class="form-actions">
+    <%= f.submit (item.persisted? ? "Save changes" : "Add item") %>
+    <%= link_to "Cancel", instructor_course_path(@course) %>
+  </div>
+<% end %>

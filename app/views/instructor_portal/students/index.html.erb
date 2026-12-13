@@ -1,0 +1,27 @@
+<%= render "shared/page_title", title: "Students", crumbs: [["Dashboard", instructor_root_path]],
+      actions: link_to("New student", new_instructor_student_path) %>
+
+<%= form_with url: instructor_students_path, method: :get do |f| %>
+  <%= f.search_field :q, value: params[:q], placeholder: "Search by name or email" %>
+  <%= f.submit "Search", name: nil %>
+<% end %>
+
+<table>
+  <thead><tr><th>Surname</th><th>Name</th><th>Email</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% @students.each do |student| %>
+      <tr>
+        <td><%= student.surname %></td>
+        <td><%= student.name %></td>
+        <td><%= student.email %></td>
+        <td>
+          <%= link_to "View", instructor_student_path(student) %> |
+          <%= link_to "Edit", edit_instructor_student_path(student) %>
+          <%= delete_button "Delete", instructor_student_path(student),
+                confirm: "Delete #{student.full_name}? Their course registrations and grades will also be deleted." %>
+        </td>
+      </tr>
+    <% end %>
+    <% if @students.empty? %><tr><td colspan="4" class="muted">No students found.</td></tr><% end %>
+  </tbody>
+</table>

@@ -1,0 +1,5 @@
+<% { notice: "notice", alert: "alert" }.each do |key, style| %>
+  <% if flash[key].present? %>
+    <p class="<%= style %>"><%= flash[key] %></p>
+  <% end %>
+<% end %>

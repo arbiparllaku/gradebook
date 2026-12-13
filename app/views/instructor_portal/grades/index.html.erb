@@ -1,0 +1,36 @@
+<%= render "shared/page_title", title: "Grades of #{@student.full_name}", subtitle: @course.label,
+      crumbs: [["Courses", instructor_courses_path], [@course.code, instructor_course_path(@course)],
+               ["Registered students", instructor_course_enrollments_path(@course)]],
+      actions: (@ungraded_items.any? ? link_to("Add grade", new_instructor_course_enrollment_grade_path(@course, @enrollment)) : nil) %>
+
+<table>
+  <thead><tr><th>Assessment</th><th class="num">Weight</th><th class="num">Grade</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% @grades.each do |grade| %>
+      <tr>
+        <td><%= grade.assessment_item.title %></td>
+        <td class="num"><%= weight_percent(grade.assessment_item.weight) %></td>
+        <td class="num"><%= grade_badge(grade.score) %></td>
+        <td>
+          <%= link_to "Edit", edit_instructor_course_enrollment_grade_path(@course, @enrollment, grade) %>
+          <%= delete_button "Delete", instructor_course_enrollment_grade_path(@course, @enrollment, grade),
+                confirm: "Delete the #{grade.assessment_item.title} grade?" %>
+        </td>
+      </tr>
+    <% end %>
+    <% @ungraded_items.each do |item| %>
+      <tr class="muted">
+        <td><%= item.title %></td>
+        <td class="num"><%= weight_percent(item.weight) %></td>
+        <td class="num">not graded</td>
+        <td><%= link_to "Enter grade", new_instructor_course_enrollment_grade_path(@course, @enrollment, assessment_item_id: item.id) %></td>
+      </tr>
+    <% end %>
+    <% if @grades.empty? && @ungraded_items.empty? %>
+      <tr><td colspan="4" class="muted">This course has no assessment items yet. <%= link_to "Add some", instructor_course_path(@course) %>.</td></tr>
+    <% end %>
+  </tbody>
+  <tfoot>
+    <tr><th colspan="2">Overall (weighted) grade</th><th class="num"><%= overall_grade_badge(@enrollment.overall_grade, @enrollment.graded_weight) %></th><th></th></tr>
+  </tfoot>
+</table>

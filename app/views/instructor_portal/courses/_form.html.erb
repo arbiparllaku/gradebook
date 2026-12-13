@@ -1,0 +1,25 @@
+<%= render "shared/errors", record: course %>
+<%= form_with model: course, scope: :course, url: (course.persisted? ? instructor_course_path(course) : instructor_courses_path) do |f| %>
+  <%= f.label :code %>
+  <%= f.text_field :code, minlength: 5, maxlength: 6, required: true, placeholder: "CS101" %>
+  <div class="small muted">5 or 6 characters.</div>
+
+  <%= f.label :name %>
+  <%= f.text_field :name, maxlength: 50, required: true, placeholder: "Introduction to Programming" %>
+
+  <%= f.label :semester %>
+  <%= f.text_field :semester, maxlength: 10, required: true, placeholder: "Fall 2026", list: "semester-options" %>
+  <datalist id="semester-options">
+    <% Semester.recent(Course.distinct.pluck(:semester), 8).each do |s| %><option value="<%= s %>"><% end %>
+  </datalist>
+  <div class="small muted">E.g. Fall 2026, Spr 2027 (max 10 characters).</div>
+
+  <%= f.label :catalog_data, "Catalog data (optional)" %>
+  <%= f.text_area :catalog_data, rows: 4, maxlength: 500 %>
+  <div class="small muted">One paragraph, up to 500 characters.</div>
+
+  <div class="form-actions">
+    <%= f.submit (course.persisted? ? "Save changes" : "Create course") %>
+    <%= link_to "Cancel", (course.persisted? ? instructor_course_path(course) : instructor_courses_path) %>
+  </div>
+<% end %>

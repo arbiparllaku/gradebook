@@ -1,0 +1,22 @@
+<%= render "shared/page_title", title: "#{@course.code} - #{@course.name}", subtitle: @course.semester,
+      crumbs: [["My courses", student_root_path]] %>
+
+<table>
+  <thead><tr><th>Assessment</th><th class="num">Weight</th><th class="num">Grade</th><th class="num">Contribution</th></tr></thead>
+  <tbody>
+    <% @course.assessment_items.each do |item| %>
+      <% grade = @grades_by_item[item.id] %>
+      <tr>
+        <td><%= item.title %></td>
+        <td class="num"><%= weight_percent(item.weight) %></td>
+        <td class="num"><%= grade ? grade_badge(grade.score) : "not graded yet" %></td>
+        <td class="num"><%= grade ? number_with_precision(item.weight.to_d * grade.score, precision: 2) : "-" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+  <tfoot>
+    <tr><th colspan="3">Overall (weighted) grade</th><th class="num"><%= overall_grade_badge(@enrollment.overall_grade, @enrollment.graded_weight) %></th></tr>
+  </tfoot>
+</table>
+<p class="small muted">The overall grade is the sum of weight × grade for every assessment graded so far.
+  <% unless @enrollment.complete? %>Some assessments are not graded yet, so it is not final.<% end %></p>

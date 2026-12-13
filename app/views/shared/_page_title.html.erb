@@ -1,0 +1,8 @@
+<% content_for :title, title %>
+<% if local_assigns[:crumbs] %>
+  <% label, path = crumbs.last %>
+  <p class="small"><%= link_to "< Back to #{label}", path %></p>
+<% end %>
+<h1><%= title %></h1>
+<% if local_assigns[:subtitle] %><p class="muted"><%= subtitle %></p><% end %>
+<% if local_assigns[:actions] %><div><%= actions %></div><% end %>

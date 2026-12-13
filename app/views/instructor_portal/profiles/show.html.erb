@@ -1,0 +1,8 @@
+<%= render "shared/page_title", title: "My info", crumbs: [["Dashboard", instructor_root_path]],
+      actions: link_to("Edit", edit_instructor_profile_path) %>
+<table>
+  <tr><th>Name</th><td><%= current_user.name %></td></tr>
+  <tr><th>Surname</th><td><%= current_user.surname %></td></tr>
+  <tr><th>Email</th><td><%= current_user.email %></td></tr>
+  <tr><th>Password</th><td>********</td></tr>
+</table>

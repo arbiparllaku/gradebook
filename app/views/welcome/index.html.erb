@@ -1,0 +1,50 @@
+<% content_for :title, "Welcome" %>
+
+<h1>Course catalogue</h1>
+<p>Courses offered in the last five semesters. Class rosters are available to the instructor after logging in.</p>
+
+<p>
+  <label for="semester-filter" class="inline">Semester:</label>
+  <select id="semester-filter" style="width: auto">
+    <option value="">All recent semesters</option>
+    <% @semesters.each do |semester| %>
+      <option value="<%= semester %>"><%= semester %></option>
+    <% end %>
+  </select>
+</p>
+
+<% if @courses.empty? %>
+  <p class="muted">No courses have been offered yet.</p>
+<% else %>
+  <table id="course-table">
+    <thead>
+      <tr><th>Code</th><th>Course</th><th>Semester</th><th class="num">Enrolled</th><th>Links</th></tr>
+    </thead>
+    <tbody>
+      <% @courses.each do |course| %>
+        <tr data-semester="<%= course.semester %>">
+          <td><%= course.code %></td>
+          <td>
+            <%= course.name %>
+            <% if course.catalog_data.present? %>
+              <div class="small muted"><%= course.catalog_data %></div>
+            <% end %>
+          </td>
+          <td><%= course.semester %></td>
+          <td class="num"><%= course.enrolled_count %></td>
+          <td>
+            <%= link_to "Roster", course_roster_path(course) %> |
+            <a href="#" class="js-statistics" data-url="<%= course_statistics_path(course) %>">Statistics</a>
+          </td>
+        </tr>
+      <% end %>
+      <tr id="no-courses-row" hidden><td colspan="5" class="muted">No courses in this semester.</td></tr>
+    </tbody>
+  </table>
+<% end %>
+
+<dialog id="statistics-modal">
+  <h2>Grade statistics</h2>
+  <div id="statistics-body"></div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>

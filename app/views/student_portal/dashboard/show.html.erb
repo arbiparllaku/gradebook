@@ -1,0 +1,22 @@
+<%= render "shared/page_title", title: "My courses", subtitle: "Hello #{current_user.name}, here are your courses and overall grades." %>
+
+<% if @transcript.semesters.empty? %>
+  <p class="muted">You are not registered on any course yet.</p>
+<% end %>
+
+<% @transcript.semesters.each do |semester| %>
+  <h2><%= semester[:semester] %></h2>
+  <table>
+    <thead><tr><th>Code</th><th>Course</th><th class="num">Overall grade</th><th></th></tr></thead>
+    <tbody>
+      <% semester[:courses].each do |course| %>
+        <tr>
+          <td><%= course[:code] %></td>
+          <td><%= course[:name] %></td>
+          <td class="num"><%= overall_grade_badge(course[:overall_grade], course[:graded_weight]) %></td>
+          <td><%= link_to "View grades", student_course_path(course[:course_id]) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

@@ -1,0 +1,9 @@
+<%= render "shared/page_title", title: "Edit my info", crumbs: [["Dashboard", instructor_root_path], ["My info", instructor_profile_path]] %>
+<%= render "shared/errors", record: @instructor %>
+<%= form_with model: @instructor, scope: :instructor, url: instructor_profile_path, method: :patch do |f| %>
+  <%= render "shared/person_fields", f: f, password_hint: "Leave blank to keep your current password." %>
+  <div class="form-actions">
+    <%= f.submit "Save changes" %>
+    <%= link_to "Cancel", instructor_profile_path %>
+  </div>
+<% end %>
